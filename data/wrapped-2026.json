@@ -1,0 +1,1462 @@
+{
+  "year": 2026,
+  "groupName": "bismillah zuad",
+  "period": {
+    "from": "Kamis, 1 Jan 2026",
+    "to": "Selasa, 8 Des 2026"
+  },
+  "totals": {
+    "messages": 39056,
+    "words": 95860,
+    "media": 7220,
+    "emojis": 6713,
+    "activeDays": 340,
+    "avgPerDay": 115
+  },
+  "busiest": {
+    "date": "Senin, 5 Okt 2026",
+    "dateCount": 709,
+    "weekday": "Minggu",
+    "weekdayCount": 6874,
+    "hour": 19,
+    "hourCount": 3858,
+    "quietestHour": 1,
+    "month": "Apr",
+    "monthCount": 5640
+  },
+  "byHour": [
+    935,
+    201,
+    224,
+    260,
+    438,
+    652,
+    518,
+    543,
+    1079,
+    1327,
+    1725,
+    2243,
+    1601,
+    1275,
+    1252,
+    1424,
+    2312,
+    2692,
+    3800,
+    3858,
+    3360,
+    3160,
+    3018,
+    1159
+  ],
+  "byWeekday": [
+    {
+      "day": "Sen",
+      "n": 5808
+    },
+    {
+      "day": "Sel",
+      "n": 3762
+    },
+    {
+      "day": "Rab",
+      "n": 6533
+    },
+    {
+      "day": "Kam",
+      "n": 5845
+    },
+    {
+      "day": "Jum",
+      "n": 4904
+    },
+    {
+      "day": "Sab",
+      "n": 5330
+    },
+    {
+      "day": "Min",
+      "n": 6874
+    }
+  ],
+  "byMonth": [
+    {
+      "m": "Jan",
+      "n": 3797,
+      "top": "Helwa",
+      "topN": 1187
+    },
+    {
+      "m": "Feb",
+      "n": 3726,
+      "top": "Helwa",
+      "topN": 1047
+    },
+    {
+      "m": "Mar",
+      "n": 4101,
+      "top": "Rania",
+      "topN": 941
+    },
+    {
+      "m": "Apr",
+      "n": 5640,
+      "top": "Helwa",
+      "topN": 1459
+    },
+    {
+      "m": "Mei",
+      "n": 5364,
+      "top": "Helwa",
+      "topN": 1239
+    },
+    {
+      "m": "Jun",
+      "n": 2588,
+      "top": "Rania",
+      "topN": 763
+    },
+    {
+      "m": "Jul",
+      "n": 2749,
+      "top": "Helwa",
+      "topN": 832
+    },
+    {
+      "m": "Agu",
+      "n": 3029,
+      "top": "Helwa",
+      "topN": 864
+    },
+    {
+      "m": "Sep",
+      "n": 2688,
+      "top": "Rania",
+      "topN": 719
+    },
+    {
+      "m": "Okt",
+      "n": 3539,
+      "top": "Rania",
+      "topN": 1009
+    },
+    {
+      "m": "Nov",
+      "n": 1368,
+      "top": "Rania",
+      "topN": 378
+    },
+    {
+      "m": "Des",
+      "n": 467,
+      "top": "Rania",
+      "topN": 165
+    }
+  ],
+  "streak": {
+    "days": 258,
+    "from": "Kamis, 1 Jan 2026",
+    "to": "Selasa, 15 Sep 2026",
+    "weekendMessages": 12204,
+    "weekendShare": 31.2,
+    "weekdayShare": 68.8
+  },
+  "dna": {
+    "burstRanking": [
+      {
+        "name": "Riski",
+        "value": 27
+      },
+      {
+        "name": "Helwa",
+        "value": 17
+      },
+      {
+        "name": "Aped",
+        "value": 10
+      },
+      {
+        "name": "Rania",
+        "value": 9
+      },
+      {
+        "name": "Adila",
+        "value": 7
+      },
+      {
+        "name": "Atif",
+        "value": 5
+      },
+      {
+        "name": "Wafi",
+        "value": 5
+      }
+    ],
+    "questionsRanking": [
+      {
+        "name": "Helwa",
+        "value": 392
+      },
+      {
+        "name": "Rania",
+        "value": 233
+      },
+      {
+        "name": "Riski",
+        "value": 106
+      },
+      {
+        "name": "Atif",
+        "value": 87
+      },
+      {
+        "name": "Adila",
+        "value": 77
+      },
+      {
+        "name": "Wafi",
+        "value": 37
+      },
+      {
+        "name": "Aped",
+        "value": 8
+      }
+    ],
+    "capsRanking": [
+      {
+        "name": "Helwa",
+        "value": 317
+      },
+      {
+        "name": "Riski",
+        "value": 58
+      },
+      {
+        "name": "Rania",
+        "value": 42
+      },
+      {
+        "name": "Adila",
+        "value": 29
+      },
+      {
+        "name": "Atif",
+        "value": 16
+      },
+      {
+        "name": "Wafi",
+        "value": 2
+      },
+      {
+        "name": "Aped",
+        "value": 1
+      }
+    ],
+    "wordsPerMsgRanking": [
+      {
+        "name": "Adila",
+        "value": 3.81
+      },
+      {
+        "name": "Helwa",
+        "value": 3.51
+      },
+      {
+        "name": "Atif",
+        "value": 3.24
+      },
+      {
+        "name": "Riski",
+        "value": 3.23
+      },
+      {
+        "name": "Wafi",
+        "value": 2.72
+      },
+      {
+        "name": "Rania",
+        "value": 2.61
+      },
+      {
+        "name": "Aped",
+        "value": 2.57
+      }
+    ],
+    "linksTotal": 141,
+    "linkPlatforms": [
+      {
+        "platform": "Instagram",
+        "n": 66
+      },
+      {
+        "platform": "TikTok",
+        "n": 48
+      },
+      {
+        "platform": "Lainnya",
+        "n": 23
+      },
+      {
+        "platform": "YouTube",
+        "n": 4
+      }
+    ],
+    "linksRanking": [
+      {
+        "name": "Atif",
+        "value": 77
+      },
+      {
+        "name": "Rania",
+        "value": 26
+      },
+      {
+        "name": "Helwa",
+        "value": 21
+      },
+      {
+        "name": "Aped",
+        "value": 15
+      },
+      {
+        "name": "Riski",
+        "value": 1
+      },
+      {
+        "name": "Wafi",
+        "value": 1
+      },
+      {
+        "name": "Adila",
+        "value": 0
+      }
+    ]
+  },
+  "connections": {
+    "duos": [
+      {
+        "pair": "Helwa × Rania",
+        "a": "Helwa",
+        "b": "Rania",
+        "n": 2589
+      },
+      {
+        "pair": "Aped × Helwa",
+        "a": "Aped",
+        "b": "Helwa",
+        "n": 1871
+      },
+      {
+        "pair": "Aped × Rania",
+        "a": "Aped",
+        "b": "Rania",
+        "n": 1704
+      },
+      {
+        "pair": "Atif × Rania",
+        "a": "Atif",
+        "b": "Rania",
+        "n": 1424
+      },
+      {
+        "pair": "Atif × Helwa",
+        "a": "Atif",
+        "b": "Helwa",
+        "n": 1381
+      },
+      {
+        "pair": "Helwa × Wafi",
+        "a": "Helwa",
+        "b": "Wafi",
+        "n": 1104
+      }
+    ],
+    "tagPairs": [
+      {
+        "from": "Rania",
+        "to": "Helwa",
+        "n": 113
+      },
+      {
+        "from": "Rania",
+        "to": "Riski",
+        "n": 113
+      },
+      {
+        "from": "Rania",
+        "to": "Aped",
+        "n": 94
+      },
+      {
+        "from": "Helwa",
+        "to": "Aped",
+        "n": 86
+      },
+      {
+        "from": "Rania",
+        "to": "Adila",
+        "n": 81
+      },
+      {
+        "from": "Helwa",
+        "to": "Wafi",
+        "n": 80
+      }
+    ],
+    "mostMentioned": [
+      {
+        "name": "Riski",
+        "value": 264
+      },
+      {
+        "name": "Aped",
+        "value": 221
+      },
+      {
+        "name": "Helwa",
+        "value": 181
+      },
+      {
+        "name": "Wafi",
+        "value": 169
+      },
+      {
+        "name": "Adila",
+        "value": 139
+      },
+      {
+        "name": "Atif",
+        "value": 111
+      },
+      {
+        "name": "Rania",
+        "value": 72
+      }
+    ],
+    "mostMentioning": [
+      {
+        "name": "Rania",
+        "value": 495
+      },
+      {
+        "name": "Helwa",
+        "value": 340
+      },
+      {
+        "name": "Aped",
+        "value": 117
+      },
+      {
+        "name": "Atif",
+        "value": 86
+      },
+      {
+        "name": "Riski",
+        "value": 50
+      },
+      {
+        "name": "Adila",
+        "value": 49
+      },
+      {
+        "name": "Wafi",
+        "value": 20
+      }
+    ]
+  },
+  "ranking": [
+    {
+      "name": "Helwa",
+      "messages": 9882,
+      "share": 25.3
+    },
+    {
+      "name": "Rania",
+      "messages": 9818,
+      "share": 25.1
+    },
+    {
+      "name": "Aped",
+      "messages": 6047,
+      "share": 15.5
+    },
+    {
+      "name": "Atif",
+      "messages": 4215,
+      "share": 10.8
+    },
+    {
+      "name": "Riski",
+      "messages": 4122,
+      "share": 10.6
+    },
+    {
+      "name": "Wafi",
+      "messages": 3372,
+      "share": 8.6
+    },
+    {
+      "name": "Adila",
+      "messages": 1600,
+      "share": 4.1
+    }
+  ],
+  "openers": {
+    "totalDays": 340,
+    "ranking": [
+      {
+        "name": "Helwa",
+        "value": 92
+      },
+      {
+        "name": "Rania",
+        "value": 82
+      },
+      {
+        "name": "Aped",
+        "value": 71
+      },
+      {
+        "name": "Atif",
+        "value": 34
+      },
+      {
+        "name": "Riski",
+        "value": 34
+      },
+      {
+        "name": "Wafi",
+        "value": 18
+      },
+      {
+        "name": "Adila",
+        "value": 9
+      }
+    ]
+  },
+  "starters": {
+    "total": 942,
+    "gapHours": 2,
+    "ranking": [
+      {
+        "name": "Rania",
+        "value": 267
+      },
+      {
+        "name": "Helwa",
+        "value": 203
+      },
+      {
+        "name": "Aped",
+        "value": 156
+      },
+      {
+        "name": "Atif",
+        "value": 141
+      },
+      {
+        "name": "Riski",
+        "value": 94
+      },
+      {
+        "name": "Wafi",
+        "value": 44
+      },
+      {
+        "name": "Adila",
+        "value": 37
+      }
+    ]
+  },
+  "night": {
+    "total": 1620,
+    "record": {
+      "time": "02.55",
+      "date": "Sabtu, 11 Apr 2026",
+      "by": "Atif",
+      "chainMessages": 68,
+      "startedAt": "23.15"
+    },
+    "lateNights": 39,
+    "nightsRanking": [
+      {
+        "name": "Riski",
+        "value": 27
+      },
+      {
+        "name": "Atif",
+        "value": 24
+      },
+      {
+        "name": "Rania",
+        "value": 22
+      },
+      {
+        "name": "Wafi",
+        "value": 15
+      },
+      {
+        "name": "Aped",
+        "value": 9
+      },
+      {
+        "name": "Helwa",
+        "value": 6
+      },
+      {
+        "name": "Adila",
+        "value": 0
+      }
+    ],
+    "ranking": [
+      {
+        "name": "Riski",
+        "value": 379
+      },
+      {
+        "name": "Rania",
+        "value": 377
+      },
+      {
+        "name": "Atif",
+        "value": 271
+      },
+      {
+        "name": "Wafi",
+        "value": 231
+      },
+      {
+        "name": "Helwa",
+        "value": 214
+      },
+      {
+        "name": "Aped",
+        "value": 148
+      },
+      {
+        "name": "Adila",
+        "value": 0
+      }
+    ]
+  },
+  "slang": [
+    {
+      "word": "wkwk",
+      "count": 981,
+      "topUser": "Helwa",
+      "topUserCount": 528
+    },
+    {
+      "word": "yak",
+      "count": 613,
+      "topUser": "Helwa",
+      "topUserCount": 184
+    },
+    {
+      "word": "ndak",
+      "count": 557,
+      "topUser": "Rania",
+      "topUserCount": 175
+    },
+    {
+      "word": "sapa",
+      "count": 369,
+      "topUser": "Helwa",
+      "topUserCount": 116
+    },
+    {
+      "word": "jah",
+      "count": 349,
+      "topUser": "Rania",
+      "topUserCount": 116
+    },
+    {
+      "word": "sek",
+      "count": 329,
+      "topUser": "Helwa",
+      "topUserCount": 110
+    },
+    {
+      "word": "bek",
+      "count": 313,
+      "topUser": "Atif",
+      "topUserCount": 96
+    },
+    {
+      "word": "jir",
+      "count": 265,
+      "topUser": "Helwa",
+      "topUserCount": 170
+    },
+    {
+      "word": "leh",
+      "count": 261,
+      "topUser": "Helwa",
+      "topUserCount": 92
+    },
+    {
+      "word": "buak",
+      "count": 252,
+      "topUser": "Aped",
+      "topUserCount": 99
+    },
+    {
+      "word": "gas",
+      "count": 246,
+      "topUser": "Wafi",
+      "topUserCount": 94
+    },
+    {
+      "word": "tok",
+      "count": 221,
+      "topUser": "Rania",
+      "topUserCount": 85
+    }
+  ],
+  "emojis": {
+    "top": [
+      {
+        "e": "😭",
+        "n": 3582
+      },
+      {
+        "e": "🤣",
+        "n": 630
+      },
+      {
+        "e": "😂",
+        "n": 339
+      },
+      {
+        "e": "🗿",
+        "n": 333
+      },
+      {
+        "e": "😔",
+        "n": 233
+      },
+      {
+        "e": "😹",
+        "n": 136
+      },
+      {
+        "e": "🤭",
+        "n": 121
+      },
+      {
+        "e": "🙏",
+        "n": 110
+      }
+    ],
+    "perMember": [
+      {
+        "name": "Helwa",
+        "top": [
+          {
+            "e": "😭",
+            "n": 1143
+          },
+          {
+            "e": "😔",
+            "n": 132
+          },
+          {
+            "e": "🙏",
+            "n": 79
+          }
+        ],
+        "total": 1597
+      },
+      {
+        "name": "Rania",
+        "top": [
+          {
+            "e": "😭",
+            "n": 645
+          },
+          {
+            "e": "🤣",
+            "n": 456
+          },
+          {
+            "e": "😂",
+            "n": 285
+          }
+        ],
+        "total": 2200
+      },
+      {
+        "name": "Aped",
+        "top": [
+          {
+            "e": "😭",
+            "n": 1076
+          },
+          {
+            "e": "😑",
+            "n": 74
+          },
+          {
+            "e": "🥺",
+            "n": 8
+          }
+        ],
+        "total": 1209
+      },
+      {
+        "name": "Atif",
+        "top": [
+          {
+            "e": "😭",
+            "n": 227
+          },
+          {
+            "e": "😂",
+            "n": 30
+          },
+          {
+            "e": "🗿",
+            "n": 25
+          }
+        ],
+        "total": 466
+      },
+      {
+        "name": "Riski",
+        "top": [
+          {
+            "e": "🗿",
+            "n": 151
+          },
+          {
+            "e": "😭",
+            "n": 150
+          },
+          {
+            "e": "🤣",
+            "n": 135
+          }
+        ],
+        "total": 787
+      },
+      {
+        "name": "Wafi",
+        "top": [
+          {
+            "e": "😭",
+            "n": 197
+          },
+          {
+            "e": "🤣",
+            "n": 23
+          },
+          {
+            "e": "😌",
+            "n": 8
+          }
+        ],
+        "total": 259
+      },
+      {
+        "name": "Adila",
+        "top": [
+          {
+            "e": "😭",
+            "n": 144
+          },
+          {
+            "e": "🤣",
+            "n": 6
+          },
+          {
+            "e": "☺",
+            "n": 5
+          }
+        ],
+        "total": 195
+      }
+    ]
+  },
+  "slow": {
+    "ranking": [
+      {
+        "name": "Riski",
+        "medianMin": 22,
+        "label": "22 menit"
+      },
+      {
+        "name": "Adila",
+        "medianMin": 21,
+        "label": "21 menit"
+      },
+      {
+        "name": "Wafi",
+        "medianMin": 20,
+        "label": "20 menit"
+      },
+      {
+        "name": "Helwa",
+        "medianMin": 7,
+        "label": "7 menit"
+      },
+      {
+        "name": "Aped",
+        "medianMin": 7,
+        "label": "7 menit"
+      },
+      {
+        "name": "Rania",
+        "medianMin": 4,
+        "label": "4 menit"
+      },
+      {
+        "name": "Atif",
+        "medianMin": 3,
+        "label": "3 menit"
+      }
+    ],
+    "ghostRanking": [
+      {
+        "name": "Adila",
+        "days": 11.8,
+        "label": "11 hari 19 jam",
+        "episodes": 12
+      },
+      {
+        "name": "Wafi",
+        "days": 9.9,
+        "label": "9 hari 22 jam",
+        "episodes": 10
+      },
+      {
+        "name": "Atif",
+        "days": 3.2,
+        "label": "3 hari 3 jam",
+        "episodes": 1
+      },
+      {
+        "name": "Helwa",
+        "days": 2.7,
+        "label": "2 hari 16 jam",
+        "episodes": 0
+      },
+      {
+        "name": "Aped",
+        "days": 2.5,
+        "label": "2 hari 12 jam",
+        "episodes": 0
+      },
+      {
+        "name": "Riski",
+        "days": 2.2,
+        "label": "2 hari 4 jam",
+        "episodes": 0
+      },
+      {
+        "name": "Rania",
+        "days": 2.0,
+        "label": "1 hari 23 jam",
+        "episodes": 0
+      }
+    ],
+    "recordReply": {
+      "label": "10 hari 1 jam",
+      "who": "Adila",
+      "taggedBy": "Riski",
+      "date": "Minggu, 1 Mar 2026"
+    },
+    "groupSilence": {
+      "label": "1 hari 11 jam",
+      "from": "Rabu, 11 Nov 2026",
+      "brokenBy": "Aped"
+    }
+  },
+  "love": {
+    "jomblo": [
+      {
+        "name": "Riski",
+        "score": 86.0,
+        "satNight": 298,
+        "satNightShare": 7.2,
+        "teased": 3
+      },
+      {
+        "name": "Helwa",
+        "score": 83.4,
+        "satNight": 480,
+        "satNightShare": 4.9,
+        "teased": 4
+      },
+      {
+        "name": "Rania",
+        "score": 67.1,
+        "satNight": 619,
+        "satNightShare": 6.3,
+        "teased": 2
+      },
+      {
+        "name": "Wafi",
+        "score": 64.8,
+        "satNight": 216,
+        "satNightShare": 6.4,
+        "teased": 2
+      },
+      {
+        "name": "Atif",
+        "score": 51.3,
+        "satNight": 232,
+        "satNightShare": 5.5,
+        "teased": 0
+      },
+      {
+        "name": "Adila",
+        "score": 48.0,
+        "satNight": 63,
+        "satNightShare": 3.9,
+        "teased": 2
+      },
+      {
+        "name": "Aped",
+        "score": 46.4,
+        "satNight": 231,
+        "satNightShare": 3.8,
+        "teased": 0
+      }
+    ],
+    "ngebet": [
+      {
+        "name": "Aped",
+        "score": 8.93,
+        "words": 54
+      },
+      {
+        "name": "Adila",
+        "score": 8.12,
+        "words": 13
+      },
+      {
+        "name": "Helwa",
+        "score": 6.78,
+        "words": 67
+      },
+      {
+        "name": "Rania",
+        "score": 4.38,
+        "words": 43
+      },
+      {
+        "name": "Atif",
+        "score": 3.8,
+        "words": 16
+      },
+      {
+        "name": "Riski",
+        "score": 3.15,
+        "words": 13
+      },
+      {
+        "name": "Wafi",
+        "score": 2.08,
+        "words": 7
+      }
+    ],
+    "totalNikahWords": 213
+  },
+  "awards": [
+    {
+      "key": "yapping",
+      "member": "Helwa",
+      "title": "Ratu Yapping Nasional",
+      "icon": "mic",
+      "reason": "9.882 pesan setahun (25,3% isi grup), 392 pertanyaan, 317x CAPSLOCK, plus 528x 'wkwk'. Jempolnya gak pernah istirahat."
+    },
+    {
+      "key": "begadang",
+      "member": "Riski",
+      "title": "Penjaga Malam Paguyuban",
+      "icon": "moon",
+      "reason": "379 pesan jam 00.00–03.59 di 27 malam, di-tag 264x (paling dicariin!), plus rekor berondong 27 chat beruntun."
+    },
+    {
+      "key": "ngilang",
+      "member": "Adila",
+      "title": "Agen Rahasia Slowrespon",
+      "icon": "ghost",
+      "reason": "Pernah ngilang 11 hari 19 jam (kabur 12x ≥3 hari) dan 0 chat jam 00–04. Tapi sekali muncul, ngetiknya paling panjang: 3,81 kata/pesan."
+    },
+    {
+      "key": "pemancing",
+      "member": "Rania",
+      "title": "Pemancing Obrolan Profesional",
+      "icon": "fish",
+      "reason": "Mecah hening 267x setelah sepi ≥2 jam, rajin nge-tag orang 495x, dan juara tektokan 2.589x bareng Helwa."
+    },
+    {
+      "key": "ngebet",
+      "member": "Aped",
+      "title": "Ketua Panitia Zuad",
+      "icon": "rings",
+      "reason": "54x nyebut nikah/zuad/jodoh (8,93‰), tapi paling kalem se-grup: cuma 1x capslock & 8 tanda tanya setahun."
+    },
+    {
+      "key": "media",
+      "member": "Atif",
+      "title": "Kurator Link & Stiker",
+      "icon": "image",
+      "reason": "Ngirim 1.259 media/stiker plus 77 link sosmed (terbanyak se-grup!), dan kalau di-tag balesnya cuma 3 menit. Kilat."
+    },
+    {
+      "key": "nyimak",
+      "member": "Wafi",
+      "title": "Tukang Nyimak Bersertifikat",
+      "icon": "eye",
+      "reason": "Cuma 3.372 pesan (8,6%), absen 10x (≥3 hari), kalau di-tag baru nongol ±20 menit. Diam-diam ngasih 94x kompor 'gas'."
+    }
+  ],
+  "members": [
+    {
+      "id": "helwa",
+      "name": "Helwa",
+      "messages": 9882,
+      "share": 25.3,
+      "words": 27299,
+      "wordsPerMsg": 3.51,
+      "media": 2098,
+      "deleted": 8,
+      "openers": 92,
+      "starters": 203,
+      "night": 214,
+      "nightShare": 2.2,
+      "latestNight": "03.59",
+      "laughs": 528,
+      "mentionsReceived": 181,
+      "mentionsSent": 340,
+      "medianReplyMin": 7,
+      "longestAbsence": "2 hari 16 jam",
+      "longestAbsenceDays": 2.7,
+      "ghostEpisodes": 0,
+      "daysActive": 317,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 1143
+        },
+        {
+          "e": "😔",
+          "n": 132
+        },
+        {
+          "e": "🙏",
+          "n": 79
+        }
+      ],
+      "emojiTotal": 1597,
+      "nikahWords": 67,
+      "ngebetScore": 6.78,
+      "jombloScore": 83.4,
+      "satNight": 480,
+      "satNightShare": 4.9,
+      "teased": 4,
+      "burstMax": 17,
+      "questions": 392,
+      "caps": 317,
+      "links": 21,
+      "begadangNights": 6
+    },
+    {
+      "id": "rania",
+      "name": "Rania",
+      "messages": 9818,
+      "share": 25.1,
+      "words": 23043,
+      "wordsPerMsg": 2.61,
+      "media": 980,
+      "deleted": 10,
+      "openers": 82,
+      "starters": 267,
+      "night": 377,
+      "nightShare": 3.8,
+      "latestNight": "03.55",
+      "laughs": 266,
+      "mentionsReceived": 72,
+      "mentionsSent": 495,
+      "medianReplyMin": 4,
+      "longestAbsence": "1 hari 23 jam",
+      "longestAbsenceDays": 2.0,
+      "ghostEpisodes": 0,
+      "daysActive": 331,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 645
+        },
+        {
+          "e": "🤣",
+          "n": 456
+        },
+        {
+          "e": "😂",
+          "n": 285
+        }
+      ],
+      "emojiTotal": 2200,
+      "nikahWords": 43,
+      "ngebetScore": 4.38,
+      "jombloScore": 67.1,
+      "satNight": 619,
+      "satNightShare": 6.3,
+      "teased": 2,
+      "burstMax": 9,
+      "questions": 233,
+      "caps": 42,
+      "links": 26,
+      "begadangNights": 22
+    },
+    {
+      "id": "aped",
+      "name": "Aped",
+      "messages": 6047,
+      "share": 15.5,
+      "words": 11688,
+      "wordsPerMsg": 2.57,
+      "media": 1496,
+      "deleted": 26,
+      "openers": 71,
+      "starters": 156,
+      "night": 148,
+      "nightShare": 2.4,
+      "latestNight": "03.59",
+      "laughs": 35,
+      "mentionsReceived": 221,
+      "mentionsSent": 117,
+      "medianReplyMin": 7,
+      "longestAbsence": "2 hari 12 jam",
+      "longestAbsenceDays": 2.5,
+      "ghostEpisodes": 0,
+      "daysActive": 329,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 1076
+        },
+        {
+          "e": "😑",
+          "n": 74
+        },
+        {
+          "e": "🥺",
+          "n": 8
+        }
+      ],
+      "emojiTotal": 1209,
+      "nikahWords": 54,
+      "ngebetScore": 8.93,
+      "jombloScore": 46.4,
+      "satNight": 231,
+      "satNightShare": 3.8,
+      "teased": 0,
+      "burstMax": 10,
+      "questions": 8,
+      "caps": 1,
+      "links": 15,
+      "begadangNights": 9
+    },
+    {
+      "id": "عتِيف",
+      "name": "Atif",
+      "messages": 4215,
+      "share": 10.8,
+      "words": 9570,
+      "wordsPerMsg": 3.24,
+      "media": 1259,
+      "deleted": 0,
+      "openers": 34,
+      "starters": 141,
+      "night": 271,
+      "nightShare": 6.4,
+      "latestNight": "03.59",
+      "laughs": 3,
+      "mentionsReceived": 111,
+      "mentionsSent": 86,
+      "medianReplyMin": 3,
+      "longestAbsence": "3 hari 3 jam",
+      "longestAbsenceDays": 3.2,
+      "ghostEpisodes": 1,
+      "daysActive": 325,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 227
+        },
+        {
+          "e": "😂",
+          "n": 30
+        },
+        {
+          "e": "🗿",
+          "n": 25
+        }
+      ],
+      "emojiTotal": 466,
+      "nikahWords": 16,
+      "ngebetScore": 3.8,
+      "jombloScore": 51.3,
+      "satNight": 232,
+      "satNightShare": 5.5,
+      "teased": 0,
+      "burstMax": 5,
+      "questions": 87,
+      "caps": 16,
+      "links": 77,
+      "begadangNights": 24
+    },
+    {
+      "id": "riski",
+      "name": "Riski",
+      "messages": 4122,
+      "share": 10.6,
+      "words": 11702,
+      "wordsPerMsg": 3.23,
+      "media": 504,
+      "deleted": 10,
+      "openers": 34,
+      "starters": 94,
+      "night": 379,
+      "nightShare": 9.2,
+      "latestNight": "03.59",
+      "laughs": 38,
+      "mentionsReceived": 264,
+      "mentionsSent": 50,
+      "medianReplyMin": 22,
+      "longestAbsence": "2 hari 4 jam",
+      "longestAbsenceDays": 2.2,
+      "ghostEpisodes": 0,
+      "daysActive": 321,
+      "topEmojis": [
+        {
+          "e": "🗿",
+          "n": 151
+        },
+        {
+          "e": "😭",
+          "n": 150
+        },
+        {
+          "e": "🤣",
+          "n": 135
+        }
+      ],
+      "emojiTotal": 787,
+      "nikahWords": 13,
+      "ngebetScore": 3.15,
+      "jombloScore": 86.0,
+      "satNight": 298,
+      "satNightShare": 7.2,
+      "teased": 3,
+      "burstMax": 27,
+      "questions": 106,
+      "caps": 58,
+      "links": 1,
+      "begadangNights": 27
+    },
+    {
+      "id": "wafi",
+      "name": "Wafi",
+      "messages": 3372,
+      "share": 8.6,
+      "words": 7546,
+      "wordsPerMsg": 2.72,
+      "media": 597,
+      "deleted": 2,
+      "openers": 18,
+      "starters": 44,
+      "night": 231,
+      "nightShare": 6.9,
+      "latestNight": "03.59",
+      "laughs": 7,
+      "mentionsReceived": 169,
+      "mentionsSent": 20,
+      "medianReplyMin": 20,
+      "longestAbsence": "9 hari 22 jam",
+      "longestAbsenceDays": 9.9,
+      "ghostEpisodes": 10,
+      "daysActive": 259,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 197
+        },
+        {
+          "e": "🤣",
+          "n": 23
+        },
+        {
+          "e": "😌",
+          "n": 8
+        }
+      ],
+      "emojiTotal": 259,
+      "nikahWords": 7,
+      "ngebetScore": 2.08,
+      "jombloScore": 64.8,
+      "satNight": 216,
+      "satNightShare": 6.4,
+      "teased": 2,
+      "burstMax": 5,
+      "questions": 37,
+      "caps": 2,
+      "links": 1,
+      "begadangNights": 15
+    },
+    {
+      "id": "adila",
+      "name": "Adila",
+      "messages": 1600,
+      "share": 4.1,
+      "words": 5012,
+      "wordsPerMsg": 3.81,
+      "media": 286,
+      "deleted": 2,
+      "openers": 9,
+      "starters": 37,
+      "night": 0,
+      "nightShare": 0.0,
+      "latestNight": null,
+      "laughs": 104,
+      "mentionsReceived": 139,
+      "mentionsSent": 49,
+      "medianReplyMin": 21,
+      "longestAbsence": "11 hari 19 jam",
+      "longestAbsenceDays": 11.8,
+      "ghostEpisodes": 12,
+      "daysActive": 221,
+      "topEmojis": [
+        {
+          "e": "😭",
+          "n": 144
+        },
+        {
+          "e": "🤣",
+          "n": 6
+        },
+        {
+          "e": "☺",
+          "n": 5
+        }
+      ],
+      "emojiTotal": 195,
+      "nikahWords": 13,
+      "ngebetScore": 8.12,
+      "jombloScore": 48.0,
+      "satNight": 63,
+      "satNightShare": 3.9,
+      "teased": 2,
+      "burstMax": 7,
+      "questions": 77,
+      "caps": 29,
+      "links": 0,
+      "begadangNights": 0
+    }
+  ]
+}
