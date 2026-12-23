@@ -4,7 +4,9 @@ import { useState, type ReactNode } from "react";
 import {
   LuActivity,
   LuAtSign,
+  LuBriefcase,
   LuCalendarDays,
+  LuCheckCheck,
   LuCircleHelp,
   LuClock,
   LuCrown,
@@ -17,7 +19,9 @@ import {
   LuHeartCrack,
   LuHourglass,
   LuImage,
+  LuKeyboard,
   LuLink,
+  LuMegaphone,
   LuMessageSquareText,
   LuMessagesSquare,
   LuMic,
@@ -29,6 +33,7 @@ import {
   LuSnail,
   LuSparkles,
   LuSunrise,
+  LuTrash2,
   LuTrophy,
   LuUsers,
   LuX,
@@ -120,8 +125,318 @@ const topQuestions = d.dna.questionsRanking[0];
 const calmest = d.dna.capsRanking[d.dna.capsRanking.length - 1];
 const topCurator = d.dna.linksRanking[0];
 const topWriter = d.dna.wordsPerMsgRanking[0];
+const shortestWriter = d.dna.wordsPerMsgRanking[d.dna.wordsPerMsgRanking.length - 1];
 const helwaMonthWins = d.byMonth.filter((m) => m.top === "Helwa").length;
 const raniaMonthWins = d.byMonth.filter((m) => m.top === "Rania").length;
+
+/* Jam kerja vs jam santai (dari d.byHour 0..23) */
+const pct = (n: number) => Math.round((n / d.totals.messages) * 1000) / 10;
+const workHoursTotal = d.byHour.slice(9, 17).reduce((acc, n) => acc + n, 0);
+const primeHoursTotal = d.byHour.slice(17, 24).reduce((acc, n) => acc + n, 0);
+const morningHoursTotal = d.byHour.slice(4, 9).reduce((acc, n) => acc + n, 0);
+const nightHoursTotal = d.byHour.slice(0, 4).reduce((acc, n) => acc + n, 0);
+const workHoursShare = pct(workHoursTotal);
+const weekdayTotal = d.totals.messages - d.streak.weekendMessages;
+const workHourEntries = d.byHour.slice(9, 17).map((n, idx) => ({ hour: idx + 9, n }));
+const peakWork = workHourEntries.reduce((best, cur) => (cur.n > best.n ? cur : best), workHourEntries[0]);
+const morningPeakWork = workHourEntries
+  .filter((h) => h.hour < 13)
+  .reduce((best, cur) => (cur.n > best.n ? cur : best), workHourEntries[0]);
+const workTimeZones = [
+  { name: "Prime Time (17–24)", value: primeHoursTotal, label: `${fmt(primeHoursTotal)} · ${comma(pct(primeHoursTotal))}%` },
+  { name: "Jam Kerja / Kuliah (09–17)", value: workHoursTotal, label: `${fmt(workHoursTotal)} · ${comma(workHoursShare)}%` },
+  { name: "Pagi Pemula (04–09)", value: morningHoursTotal, label: `${fmt(morningHoursTotal)} · ${comma(pct(morningHoursTotal))}%` },
+  { name: "Overthinking (00–04)", value: nightHoursTotal, label: `${fmt(nightHoursTotal)} · ${comma(pct(nightHoursTotal))}%` },
+];
+
+/* Ketik panjang vs 'wkwk', media, & hapus pesan */
+const laughRanking = [...d.members].sort((a, b) => b.laughs - a.laughs);
+const totalLaughs = laughRanking.reduce((acc, m) => acc + m.laughs, 0);
+const topLaugh = laughRanking[0];
+const leastLaugh = laughRanking[laughRanking.length - 1];
+const deletedRanking = [...d.members].sort((a, b) => b.deleted - a.deleted);
+const totalDeleted = deletedRanking.reduce((acc, m) => acc + m.deleted, 0);
+const topDeleted = deletedRanking[0];
+const zeroDeleted = deletedRanking[deletedRanking.length - 1];
+const topMediaRatio = [...d.members]
+  .map((m) => ({ name: m.name, pct: Math.round((m.media / m.messages) * 1000) / 10, media: m.media }))
+  .sort((a, b) => b.pct - a.pct)[0];
+
+/* Wacana vs realisasi */
+const slangWord = (word: string) => d.slang.find((s) => s.word === word)!;
+const gasItem = slangWord("gas");
+const ndakItem = slangWord("ndak");
+const sekItem = slangWord("sek");
+const totalSatNightMsgs = d.love.jomblo.reduce((acc, j) => acc + j.satNight, 0);
+
+function KetikVsIritSlide({ t }: { t: Theme }) {
+  const [tab, setTab] = useState<"words" | "laughs" | "deleted">("words");
+  const topLaughPct = Math.round((topLaugh.laughs / totalLaughs) * 100);
+
+  return (
+    <div className="flex min-h-full flex-col justify-center py-2">
+      <Rise i={0}>
+        <Kicker theme={t} icon={<LuKeyboard />}>
+          Skripsi vs irit &amp; &lsquo;wkwk&rsquo;
+        </Kicker>
+      </Rise>
+      <Rise i={1}>
+        <Title className="mt-2.5">
+          <span style={{ color: t.accent }}>{topWriter.name}</span> nulis esai,{" "}
+          <span style={{ color: t.ornament }}>{shortestWriter.name}</span> irit jempol
+        </Title>
+      </Rise>
+      <Rise i={2}>
+        <p className="mt-1 text-[0.86rem] leading-snug sm:text-[0.88rem]" style={{ color: t.muted }}>
+          Sekali nongol bikin paragraf, atau modal &ldquo;wkwk&rdquo;, stiker, lalu narik pesan.
+        </p>
+      </Rise>
+
+      <Rise i={3} className="mt-3">
+        <div
+          data-no-tap
+          className="inline-flex w-full gap-1 rounded-xl border p-1"
+          style={{ borderColor: t.line, background: t.card }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {(
+            [
+              { id: "words", label: "Kata/Pesan" },
+              { id: "laughs", label: "Ketawa 'wkwk'" },
+              { id: "deleted", label: "Tarik Pesan" },
+            ] as const
+          ).map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setTab(item.id);
+                }}
+                className="flex-1 rounded-lg px-2 py-1 text-xs font-semibold transition-all"
+                style={{
+                  background: active ? t.accent : "transparent",
+                  color: active ? (t.isLight ? "#FFFFF0" : "#171311") : t.muted,
+                }}
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </Rise>
+
+      <div key={tab} className="mt-3">
+        {tab === "words" && (
+          <>
+            <RankList
+              theme={t}
+              compact
+              highlightLast
+              startIndex={0}
+              items={d.dna.wordsPerMsgRanking.map((r) => ({
+                name: r.name,
+                value: r.value,
+                label: `${comma(r.value)} kata/pesan`,
+              }))}
+            />
+            <div className="mt-3 grid grid-cols-[1.1fr_1fr] gap-2.5">
+              <Rise i={4}>
+                <Card theme={t} className="h-full px-3! py-2!">
+                  <div className="text-[0.68rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                    Tim Skripsi
+                  </div>
+                  <div className="mt-0.5 font-mono text-base font-bold leading-tight" style={{ color: t.accent }}>
+                    {topWriter.name} · {comma(topWriter.value)}
+                  </div>
+                  <div className="text-[0.72rem] leading-snug" style={{ color: t.muted }}>
+                    Sekali chat paling niat panjangnya.
+                  </div>
+                </Card>
+              </Rise>
+              <Rise i={5}>
+                <Card theme={t} className="h-full px-3! py-2!">
+                  <div className="text-[0.68rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                    Tim Stiker &amp; Singkat
+                  </div>
+                  <div className="mt-0.5 font-mono text-base font-bold leading-tight" style={{ color: t.ornament }}>
+                    {topMediaRatio.name} · {comma(topMediaRatio.pct)}%
+                  </div>
+                  <div className="text-[0.72rem] leading-snug" style={{ color: t.muted }}>
+                    Media {fmt(topMediaRatio.media)}x; {shortestWriter.name} {comma(shortestWriter.value)} kata.
+                  </div>
+                </Card>
+              </Rise>
+            </div>
+          </>
+        )}
+
+        {tab === "laughs" && (
+          <>
+            <RankList
+              theme={t}
+              compact
+              highlightLast
+              startIndex={0}
+              items={laughRanking.map((m) => ({
+                name: m.name,
+                value: m.laughs,
+                label: `${fmt(m.laughs)}x`,
+              }))}
+            />
+            <Rise i={4} className="mt-3">
+              <Card theme={t} className="px-3.5! py-2.5!">
+                <div className="text-[0.7rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                  Distribusi tawa teks ({fmt(totalLaughs)}x &ldquo;wkwk&rdquo;)
+                </div>
+                <p className="mt-1 text-[0.82rem] leading-snug" style={{ color: t.fg }}>
+                  <b style={{ color: t.accent }}>{topLaugh.name}</b> nyumbang <b>{topLaughPct}%</b> ketawa teks grup ({fmt(topLaugh.laughs)}x).
+                  Sementara <b style={{ color: t.ornament }}>{leastLaugh.name}</b> cuma ketik &ldquo;wkwk&rdquo; <b>{leastLaugh.laughs}x</b> setahun.
+                </p>
+              </Card>
+            </Rise>
+          </>
+        )}
+
+        {tab === "deleted" && (
+          <>
+            <RankList
+              theme={t}
+              compact
+              highlightLast
+              startIndex={0}
+              items={deletedRanking.map((m) => ({
+                name: m.name,
+                value: m.deleted,
+                label: `${m.deleted}x dihapus`,
+              }))}
+            />
+            <Rise i={4} className="mt-3">
+              <Card theme={t} className="px-3.5! py-2.5!">
+                <div className="flex items-center gap-1.5 text-[0.7rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                  <LuTrash2 /> Pasukan &ldquo;Pesan ini dihapus&rdquo;
+                </div>
+                <p className="mt-1 text-[0.82rem] leading-snug" style={{ color: t.fg }}>
+                  Dari {totalDeleted} pesan ditarik, <b style={{ color: t.accent }}>{topDeleted.name}</b> paling sering bimbang ({topDeleted.deleted}x).{" "}
+                  <b style={{ color: t.ornament }}>{zeroDeleted.name}</b> 0x hapus — ngetik tanpa ragu.
+                </p>
+              </Card>
+            </Rise>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const WACANA_VERDICTS = [
+  `Hasil Audit: ${gasItem.count}x teriak "gas" kalah telak lawan ${ndakItem.count}x "ndak". Wacana dipindah ke kalender 2027.`,
+  `Status Zuad: ${d.love.totalNikahWords}x bahas nikah/zuad, realitanya ${fmt(totalSatNightMsgs)} chat malming masih ngumpul di grup.`,
+  `Laporan Kompor: ${gasItem.topUser} sudah ${gasItem.topUserCount}x manasin "gas", tapi grupnya sempat hening ${d.slow.groupSilence.label}.`,
+];
+
+function WacanaSlide({ t }: { t: Theme }) {
+  const [step, setStep] = useState(-1);
+
+  return (
+    <div className="flex min-h-full flex-col justify-center py-3">
+      <Rise i={0}>
+        <Kicker theme={t} icon={<LuMegaphone />}>
+          Wacana vs realisasi
+        </Kicker>
+      </Rise>
+      <Rise i={1}>
+        <Title className="mt-3">
+          <span style={{ color: t.accent }}>{gasItem.count}x</span> teriak &ldquo;gas&rdquo;, tapi kata &ldquo;ndak&rdquo; tembus{" "}
+          <span style={{ color: t.ornament }}>{ndakItem.count}x</span>
+        </Title>
+      </Rise>
+      <Rise i={2}>
+        <p className="mt-1.5 text-[0.9rem]" style={{ color: t.muted }}>
+          Niat ngajaknya kenceng, tapi tiap mau jalan selalu kepentok &ldquo;sek&rdquo; ({sekItem.count}x) dan &ldquo;ndak&rdquo; ({ndakItem.count}x).
+        </p>
+      </Rise>
+
+      <div className="mt-4 grid grid-cols-[1.15fr_1fr] gap-2.5">
+        <Rise i={3}>
+          <Card theme={t} className="h-full">
+            <div className="text-[0.7rem] uppercase tracking-wider" style={{ color: t.muted }}>
+              Mode Kompor (&ldquo;gas&rdquo;)
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold" style={{ color: t.accent }}>
+              {gasItem.count}x
+            </div>
+            <div className="mt-0.5 text-[0.76rem] leading-snug" style={{ color: t.muted }}>
+              <b style={{ color: t.fg }}>{gasItem.topUser}</b> kompor #1 ({gasItem.topUserCount}x).
+            </div>
+          </Card>
+        </Rise>
+
+        <Rise i={4}>
+          <Card theme={t} className="h-full">
+            <div className="text-[0.7rem] uppercase tracking-wider" style={{ color: t.muted }}>
+              Mode Rem (&ldquo;ndak&rdquo;)
+            </div>
+            <div className="mt-1 font-mono text-2xl font-bold" style={{ color: t.ornament }}>
+              {ndakItem.count}x
+            </div>
+            <div className="mt-0.5 text-[0.76rem] leading-snug" style={{ color: t.muted }}>
+              <b style={{ color: t.fg }}>{ndakItem.topUser}</b> paling sering ngerem ({ndakItem.topUserCount}x).
+            </div>
+          </Card>
+        </Rise>
+
+        <Rise i={5} className="col-span-2">
+          <Card theme={t}>
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <div className="text-[0.7rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                  Wacana &ldquo;bismillah zuad&rdquo; vs Realita
+                </div>
+                <div className="mt-0.5 text-[0.88rem] leading-snug" style={{ color: t.fg }}>
+                  <b style={{ color: t.accent }}>{d.love.totalNikahWords}x</b> bahas nikah/zuad — tapi masih ada{" "}
+                  <b>{fmt(totalSatNightMsgs)} pesan malam Minggu</b> di grup.
+                </div>
+              </div>
+              <LuCheckCheck className="shrink-0 text-xl" style={{ color: t.accent }} />
+            </div>
+          </Card>
+        </Rise>
+      </div>
+
+      <Rise i={6} className="mt-4">
+        <div data-no-tap onClick={(e) => e.stopPropagation()}>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setStep((s) => (s + 1) % WACANA_VERDICTS.length);
+            }}
+            className="w-full rounded-xl border-[1.5px] px-4 py-2.5 text-sm font-semibold transition-transform hover:scale-[1.01] active:translate-y-px"
+            style={{
+              background: step >= 0 ? t.cardStrong : t.accent,
+              borderColor: step >= 0 ? t.line : t.accent,
+              color: step >= 0 ? t.fg : t.isLight ? "#FFFFF0" : "#171311",
+            }}
+          >
+            {step >= 0 ? "Cek Vonis Berikutnya" : "Cek Status Realisasi Wacana 2026"}
+          </button>
+
+          {step >= 0 && (
+            <div
+              className="mt-2.5 rounded-xl border px-3.5 py-2.5 text-[0.84rem] leading-snug"
+              style={{ borderColor: t.line, background: t.cardStrong, color: t.fg }}
+            >
+              {WACANA_VERDICTS[step]}
+            </div>
+          )}
+        </div>
+      </Rise>
+    </div>
+  );
+}
 
 export const SLIDES: SlideDef[] = [
   /* 0 — Intro */
@@ -432,7 +747,64 @@ export const SLIDES: SlideDef[] = [
     ),
   },
 
-  /* 4 — Ranking */
+  /* Jam kerja vs jam santai */
+  {
+    id: "work-hours",
+    label: "Jam Kerja vs Santai",
+    chapter: "Ritme",
+    theme: "olive",
+    render: (t) => (
+      <div className="flex min-h-full flex-col justify-center py-2">
+        <Rise i={0}>
+          <Kicker theme={t} icon={<LuBriefcase />}>
+            Jam kerja vs jam santai
+          </Kicker>
+        </Rise>
+        <Rise i={1}>
+          <Title className="mt-2.5">
+            <span style={{ color: t.accent }}>{comma(workHoursShare)}%</span> chat masuk di jam kerja &amp; kuliah
+          </Title>
+        </Rise>
+        <Rise i={2}>
+          <p className="mt-1.5 text-[0.88rem] leading-snug" style={{ color: t.muted }}>
+            <b style={{ color: t.fg }}>{fmt(workHoursTotal)} pesan</b> terkirim jam 09.00–17.00, plus{" "}
+            <b style={{ color: t.fg }}>{comma(d.streak.weekdayShare)}%</b> isi grup di Senin–Jumat. Produktif atau pura-pura sibuk?
+          </p>
+        </Rise>
+
+        <div className="mt-3.5">
+          <RankList theme={t} compact highlightLast startIndex={3} items={workTimeZones} />
+        </div>
+
+        <div className="mt-3.5 grid grid-cols-[1.25fr_1fr] gap-2.5">
+          <Rise i={7}>
+            <Card theme={t} className="h-full px-3.5! py-2.5!">
+              <div className="text-[0.68rem] uppercase tracking-wider" style={{ color: t.muted }}>
+                Jam rawan mager
+              </div>
+              <div className="mt-0.5 font-mono text-base font-bold leading-tight sm:text-lg" style={{ color: t.accent }}>
+                {String(peakWork.hour).padStart(2, "0")}.00 &amp; {String(morningPeakWork.hour).padStart(2, "0")}.00
+              </div>
+              <div className="mt-0.5 text-[0.72rem] leading-snug" style={{ color: t.muted }}>
+                {fmt(peakWork.n)} chat nunggu pulang · {fmt(morningPeakWork.n)} sebelum makan siang.
+              </div>
+            </Card>
+          </Rise>
+          <Rise i={8}>
+            <Card theme={t} className="h-full px-3.5! py-2.5!">
+              <Stat theme={t} label={`pesan Senin–Jumat (${comma(d.streak.weekdayShare)}%)`} value={fmt(weekdayTotal)} />
+            </Card>
+          </Rise>
+        </div>
+
+        <Rise i={9} className="mt-2.5">
+          <Note t={t}>Bukti sah grup ini sering bikin orang terlihat serius menatap layar padahal lagi nyimak gosip.</Note>
+        </Rise>
+      </div>
+    ),
+  },
+
+  /* Ranking */
   {
     id: "ranking",
     label: "Klasemen Bawel",
@@ -759,7 +1131,16 @@ export const SLIDES: SlideDef[] = [
     ),
   },
 
-  /* 10 — Kata khas */
+  /* Ketik panjang vs wkwk / irit */
+  {
+    id: "ketik-vs-irit",
+    label: "Skripsi vs 'Wkwk' & Irit",
+    chapter: "Budaya",
+    theme: "peacock",
+    render: (t) => <KetikVsIritSlide t={t} />,
+  },
+
+  /* Kata khas */
   {
     id: "slang",
     label: "Kamus Sirkel",
@@ -1062,7 +1443,16 @@ export const SLIDES: SlideDef[] = [
     ),
   },
 
-  /* 17 — Awards intro */
+  /* Wacana vs Realisasi */
+  {
+    id: "wacana",
+    label: "Wacana vs Realisasi",
+    chapter: "Asmara",
+    theme: "olive",
+    render: (t) => <WacanaSlide t={t} />,
+  },
+
+  /* Awards intro */
   {
     id: "awards-intro",
     label: "Malam Penghargaan",

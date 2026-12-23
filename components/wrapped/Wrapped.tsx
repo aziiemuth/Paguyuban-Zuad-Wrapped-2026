@@ -1,12 +1,142 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { LuChevronLeft, LuChevronRight, LuList, LuVolume2, LuVolumeOff, LuX } from "react-icons/lu";
-import { SLIDES, Outro } from "./slides";
-import { THEMES, type ThemeName } from "./ui";
+import { LuChevronLeft, LuChevronRight, LuList, LuTrash2, LuVolume2, LuVolumeOff, LuX } from "react-icons/lu";
+import { SLIDES, Outro, data } from "./slides";
+import { THEMES, fmt, type Theme, type ThemeName } from "./ui";
 import { CornerFlourish, Lily, StainedGlass, TopCrest } from "./ornaments";
 
 type Entry = { id: string; label: string; chapter: string; theme: ThemeName };
+
+type TypingPrank = {
+  who: string;
+  punchline: string;
+  kind: "cancel" | "deleted" | "laugh";
+};
+
+const slowestM = data.slow.ranking[0];
+const ghostM = data.slow.ghostRanking[0];
+const top1M = data.ranking[0];
+const starterM = data.starters.ranking[0];
+const topDeletedM = [...data.members].sort((a, b) => b.deleted - a.deleted)[0];
+const topLinkM = data.dna.linksRanking[0];
+const nightM = data.night.nightsRanking[0];
+const jombloM = data.love.jomblo[0];
+const gasM = data.slang.find((s) => s.word === "gas")!;
+
+const TYPING_PRANKS: Record<string, TypingPrank> = {
+  "work-hours": {
+    who: topLinkM.name,
+    punchline: "batal ngirim link Reels pas jam kerja...",
+    kind: "cancel",
+  },
+  ranking: {
+    who: top1M.name,
+    punchline: `wkwkwk (hampir jadi pesan ke-${fmt(top1M.messages + 1)})`,
+    kind: "laugh",
+  },
+  starters: {
+    who: starterM.name,
+    punchline: "eh btw guys... (gak jadi, sepi lagi)",
+    kind: "cancel",
+  },
+  night: {
+    who: nightM.name,
+    punchline: "belum tidur juga jam segini...",
+    kind: "cancel",
+  },
+  "ketik-vs-irit": {
+    who: topDeletedM.name,
+    punchline: `Pesan ini dihapus (untuk ke-${topDeletedM.deleted + 1} kalinya)`,
+    kind: "deleted",
+  },
+  slow: {
+    who: slowestM.name,
+    punchline: `tidak jadi ngirim. tunggu ±${slowestM.label} lagi.`,
+    kind: "cancel",
+  },
+  ghost: {
+    who: ghostM.name,
+    punchline: "offline lagi. balik ke goa...",
+    kind: "cancel",
+  },
+  "record-gap": {
+    who: data.slow.recordReply.who,
+    punchline: `masih nyusun balesan @tag ${data.slow.recordReply.taggedBy}...`,
+    kind: "cancel",
+  },
+  jomblo: {
+    who: jombloM.name,
+    punchline: "standby di grup malam Minggu nanti...",
+    kind: "cancel",
+  },
+  wacana: {
+    who: gasM.topUser,
+    punchline: "gas!! (tapi abis itu gak ada kabar)",
+    kind: "cancel",
+  },
+};
+
+function TypingGimmick({ slideId, theme, hidden }: { slideId: string; theme: Theme; hidden: boolean }) {
+  const prank = TYPING_PRANKS[slideId];
+  const [phase, setPhase] = useState<"idle" | "typing" | "punchline">("idle");
+
+  useEffect(() => {
+    if (!prank) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t1 = window.setTimeout(() => setPhase("typing"), reduce ? 60 : 450);
+    const t2 = window.setTimeout(() => setPhase("punchline"), reduce ? 900 : 2300);
+    const t3 = window.setTimeout(() => setPhase("idle"), reduce ? 3400 : 4800);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.clearTimeout(t3);
+    };
+  }, [prank]);
+
+  if (!prank || hidden || phase === "idle") return null;
+
+  return (
+    <div
+      aria-live="polite"
+      className="typing-pill-in pointer-events-none absolute inset-x-4 bottom-2.5 z-50 flex justify-center sm:bottom-3.5"
+    >
+      <div
+        className="inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1 text-[0.74rem] shadow-lg backdrop-blur-md"
+        style={{
+          background: theme.isLight ? "rgba(255, 253, 208, 0.94)" : "rgba(18, 15, 13, 0.88)",
+          borderColor: theme.line,
+          color: theme.fg,
+        }}
+      >
+        {phase === "typing" ? (
+          <>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" />
+            <span className="truncate font-medium">
+              <b>{prank.who}</b> sedang mengetik
+            </span>
+            <span className="flex items-center gap-0.5 pt-0.5" aria-hidden>
+              <span className="typing-dot h-1 w-1 rounded-full bg-emerald-400" />
+              <span className="typing-dot h-1 w-1 rounded-full bg-emerald-400" style={{ animationDelay: "160ms" }} />
+              <span className="typing-dot h-1 w-1 rounded-full bg-emerald-400" style={{ animationDelay: "320ms" }} />
+            </span>
+          </>
+        ) : (
+          <>
+            {prank.kind === "deleted" ? (
+              <LuTrash2 size={13} className="shrink-0" style={{ color: theme.accent }} />
+            ) : (
+              <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: theme.accent }} />
+            )}
+            <span className="truncate italic" style={{ color: theme.isLight ? theme.fg : theme.muted }}>
+              <b style={{ color: theme.accent, fontStyle: "normal" }}>{prank.who}:</b> {prank.punchline}
+            </span>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
 
 const ALL: Entry[] = [
   ...SLIDES.map((s) => ({ id: s.id, label: s.label, chapter: s.chapter, theme: s.theme })),
@@ -68,6 +198,9 @@ export default function Wrapped() {
     const onKey = (e: KeyboardEvent) => {
       if (menuOpen) {
         if (e.key === "Escape") setMenuOpen(false);
+        return;
+      }
+      if ((e.key === " " || e.key === "Enter") && (e.target as HTMLElement | null)?.closest("button, a, [data-no-tap]")) {
         return;
       }
       if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
@@ -286,13 +419,14 @@ export default function Wrapped() {
 
             {/* Konten Slide (aman scroll jika HP mungil, tidak pernah bertabrakan dengan header/crest) */}
             <div
-              key={current.id}
+              key={`slide-${current.id}`}
               className={`no-scrollbar relative z-10 min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10 sm:pt-7 ${
                 dir === 1 ? "slide-enter" : "slide-enter-back"
               }`}
             >
               {slide ? slide.render(theme) : <Outro t={theme} onRestart={restart} />}
             </div>
+            <TypingGimmick key={`typing-${current.id}`} slideId={current.id} theme={theme} hidden={menuOpen} />
           </div>
 
           {/* Daftar Isi Drawer (Mobile & Desktop) */}
